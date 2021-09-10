@@ -106,6 +106,9 @@ tracks/0/keys = {
 [node name="Player" type="KinematicBody2D"]
 script = ExtResource( 2 )
 
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource( 4 )
+
 [node name="Sprite" type="Sprite" parent="."]
 position = Vector2( 0, -12 )
 texture = ExtResource( 1 )
@@ -146,8 +149,5 @@ position = Vector2( -160, -90 )
 
 [node name="LimitBottomRight" type="Position2D" parent="Camera2D/Limits"]
 position = Vector2( 160, 90 )
-
-[node name="StateMachine" type="Node" parent="."]
-script = ExtResource( 4 )
 
 [connection signal="grounded_update" from="." to="Camera2D" method="_on_Player_grounded_update"]

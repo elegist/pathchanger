@@ -103,7 +103,11 @@ tracks/0/keys = {
 "values": [ 20, 21, 22, 23, 24 ]
 }
 
-[node name="Player" type="KinematicBody2D"]
+[node name="Player" type="KinematicBody2D" groups=[
+"player",
+]]
+collision_layer = 524288
+collision_mask = 7
 script = ExtResource( 2 )
 
 [node name="StateMachine" type="Node" parent="."]

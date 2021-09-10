@@ -74,3 +74,6 @@ func get_jump_velocity() -> float:
 
 func get_move_direction() -> float:
 	return round(Input.get_action_strength("right") - Input.get_action_strength("left"))
+
+func die() -> void:
+	print("DED")

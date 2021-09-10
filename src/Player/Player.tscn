@@ -150,4 +150,12 @@ position = Vector2( -160, -90 )
 [node name="LimitBottomRight" type="Position2D" parent="Camera2D/Limits"]
 position = Vector2( 160, 90 )
 
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="BufferTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
 [connection signal="grounded_update" from="." to="Camera2D" method="_on_Player_grounded_update"]

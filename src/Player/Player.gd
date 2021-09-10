@@ -6,6 +6,7 @@ signal grounded_update(is_grounded)
 
 #bools
 var is_grounded: bool
+var is_jumping: bool = false
 
 #movement
 export var acceleration: float = 512.0
@@ -22,9 +23,13 @@ export var jump_time_to_fall: float = 0.3
 onready var sprite = $Sprite
 onready var animation_player = $AnimationPlayer
 onready var camera = $Camera2D
+onready var coyote_timer = $CoyoteTimer
+onready var buffer_timer = $BufferTimer
 
 func apply_gravity(delta: float) ->void:
 	velocity.y += get_gravity() * delta
+	if is_jumping && velocity.y >= 0:
+		is_jumping = false
 
 func apply_movement(_delta: float) -> void:
 	if is_on_floor():
@@ -35,6 +40,9 @@ func apply_movement(_delta: float) -> void:
 			velocity.x = lerp(velocity.x, 0, air_resistance)
 	
 	velocity = move_and_slide(velocity, Vector2.UP)
+	if is_on_floor() && !buffer_timer.is_stopped():
+		buffer_timer.stop()
+		jump()
 	
 	#camera
 	var was_grounded = is_grounded
@@ -50,6 +58,10 @@ func handle_move_input(delta: float) -> void:
 	
 	if get_move_direction() != 0:
 		sprite.flip_h = get_move_direction() < 0
+
+func jump() -> void:
+	velocity.y = get_jump_velocity()
+	is_jumping = true
 
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0

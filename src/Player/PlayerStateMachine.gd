@@ -8,9 +8,12 @@ func _ready() -> void:
 	call_deferred("set_state", states.idle)
 
 func _input(event: InputEvent) -> void:
-	if [states.idle, states.run].has(state):
-		if event.is_action_pressed("jump"):
-			parent.velocity.y = parent.get_jump_velocity()
+	if event.is_action_pressed("jump"):
+		if [states.idle, states.run].has(state) || !parent.coyote_timer.is_stopped():
+			parent.coyote_timer.stop() 
+			parent.jump()
+		else:
+			parent.buffer_timer.start()
 	
 	if state == states.jump:
 		if event.is_action_released("jump") && parent.velocity.y < parent.get_jump_velocity() / 4:
@@ -61,6 +64,8 @@ func enter_state(new_state, _old_state):
 			parent.animation_player.play("jump")
 		states.fall:
 			parent.animation_player.play("fall")
+			if _old_state != states.jump:
+				parent.coyote_timer.start()
 
 func exit_state(_old_state, _new_state):
 	pass

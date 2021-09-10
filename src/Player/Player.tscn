@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://assets/sprites/spritesheet_player.png" type="Texture" id=1]
 [ext_resource path="res://src/Player/Player.gd" type="Script" id=2]
@@ -103,6 +103,9 @@ tracks/0/keys = {
 "values": [ 20, 21, 22, 23, 24 ]
 }
 
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2( 1, 1 )
+
 [node name="Player" type="KinematicBody2D" groups=[
 "player",
 ]]
@@ -162,4 +165,15 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
+[node name="DropThroughDetector" type="Area2D" parent="."]
+position = Vector2( 0, 2 )
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropThroughDetector"]
+position = Vector2( 0, -2 )
+shape = SubResource( 8 )
+
 [connection signal="grounded_update" from="." to="Camera2D" method="_on_Player_grounded_update"]
+[connection signal="body_entered" from="DropThroughDetector" to="." method="_on_DropThroughDetector_body_entered"]
+[connection signal="body_exited" from="DropThroughDetector" to="." method="_on_DropThroughDetector_body_exited"]

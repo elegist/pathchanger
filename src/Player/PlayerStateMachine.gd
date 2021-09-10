@@ -5,22 +5,29 @@ func _ready() -> void:
 	add_state("run")
 	add_state("jump")
 	add_state("fall")
+	add_state("duck")
 	call_deferred("set_state", states.idle)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("jump"):
-		if [states.idle, states.run].has(state) || !parent.coyote_timer.is_stopped():
-			parent.coyote_timer.stop() 
-			parent.jump()
+		if state == states.duck:
+			parent.drop_through()
 		else:
-			parent.buffer_timer.start()
+			if [states.idle, states.run].has(state) || !parent.coyote_timer.is_stopped():
+				parent.coyote_timer.stop() 
+				parent.jump()
+			else:
+				parent.buffer_timer.start()
 	
 	if state == states.jump:
 		if event.is_action_released("jump") && parent.velocity.y < parent.get_jump_velocity() / 4:
 			parent.velocity.y = parent.get_jump_velocity() / 4
 
 func state_logic(delta: float) -> void:
-	parent.handle_move_input(delta)
+	if state != states.duck:
+		parent.handle_move_input(delta)
+	else:
+		parent.velocity.x = lerp(parent.velocity.x, 0, 0.05)
 	parent.apply_gravity(delta)
 	parent.apply_movement(delta)
 
@@ -34,6 +41,8 @@ func get_transition(_delta: float):
 					return states.fall
 			elif abs(parent.velocity.x) >= 8:
 				return states.run
+			elif Input.is_action_pressed("down"):
+				return states.duck
 		states.run:
 			if !parent.is_on_floor():
 				if parent.velocity.y < 0:
@@ -42,6 +51,8 @@ func get_transition(_delta: float):
 					return states.fall
 			elif abs(parent.velocity.x) < 8:
 				return states.idle
+			elif Input.is_action_pressed("down"):
+				return states.duck
 		states.jump:
 			if parent.is_on_floor():
 				return states.idle
@@ -52,9 +63,17 @@ func get_transition(_delta: float):
 				return states.idle
 			elif parent.velocity.y < 0:
 				return states.jump
+		states.duck:
+			if Input.is_action_just_released("down"):
+				if !parent.is_on_floor():
+					return states.fall
+				elif abs(parent.velocity.x) < 8:
+					return states.idle
+				elif abs(parent.velocity.x) >= 8:
+					return states.run
 	return null
 
-func enter_state(new_state, _old_state):
+func enter_state(new_state, old_state):
 	match new_state:
 		states.idle:
 			parent.animation_player.play("idle")
@@ -64,8 +83,10 @@ func enter_state(new_state, _old_state):
 			parent.animation_player.play("jump")
 		states.fall:
 			parent.animation_player.play("fall")
-			if _old_state != states.jump:
+			if old_state != states.jump:
 				parent.coyote_timer.start()
+		states.duck:
+			parent.animation_player.play("duck")
 
 func exit_state(_old_state, _new_state):
 	pass

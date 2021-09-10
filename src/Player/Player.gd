@@ -7,6 +7,7 @@ signal grounded_update(is_grounded)
 #bools
 var is_grounded: bool
 var is_jumping: bool = false
+var can_drop: bool = false
 
 #movement
 export var acceleration: float = 512.0
@@ -63,6 +64,13 @@ func jump() -> void:
 	velocity.y = get_jump_velocity()
 	is_jumping = true
 
+func drop_through() -> void:
+	if can_drop:
+		set_collision_mask_bit(1, false)
+
+func die() -> void:
+	print("DED")
+
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0
 	var fall_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_fall, 2))) * -1.0
@@ -75,5 +83,14 @@ func get_jump_velocity() -> float:
 func get_move_direction() -> float:
 	return round(Input.get_action_strength("right") - Input.get_action_strength("left"))
 
-func die() -> void:
-	print("DED")
+
+
+func _on_DropThroughDetector_body_entered(body: Node) -> void:
+	if body.is_in_group("drop_through"):
+		can_drop = true
+
+
+func _on_DropThroughDetector_body_exited(body: Node) -> void:
+	if body.is_in_group("drop_through"):
+		can_drop = false
+		set_collision_mask_bit(1, true)

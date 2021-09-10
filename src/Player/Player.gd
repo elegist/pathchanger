@@ -55,6 +55,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		if get_move_direction() != 0:
 			animation_player.play("run")
+		elif Input.is_action_pressed("down"):
+			animation_player.play("duck")
 		else:
 			animation_player.play("idle")
 	

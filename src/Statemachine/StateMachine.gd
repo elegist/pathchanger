@@ -14,16 +14,16 @@ func _physics_process(delta: float) -> void:
 		if transition != null:
 			set_state(transition)
 
-func state_logic(delta: float) -> void:
+func state_logic(_delta: float) -> void:
 	pass
 
-func get_transition(delta: float):
+func get_transition(_delta: float):
 	return null
 
-func enter_state(new_state, old_state):
+func enter_state(_new_state, _old_state):
 	pass
 
-func exit_state(old_state, new_state):
+func exit_state(_old_state, _new_state):
 	pass
 
 func set_state(new_state):

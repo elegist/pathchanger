@@ -23,42 +23,18 @@ onready var sprite = $Sprite
 onready var animation_player = $AnimationPlayer
 onready var camera = $Camera2D
 
-func _physics_process(delta: float) -> void:
+func apply_gravity(delta: float) ->void:
 	velocity.y += get_gravity() * delta
-	
-	if get_move_direction() != 0:
-		velocity.x += get_move_direction() * acceleration * delta
-		velocity.x = clamp(velocity.x, -max_speed, max_speed)
-	
+
+func apply_movement(_delta: float) -> void:
 	if is_on_floor():
 		if get_move_direction() == 0:
 			velocity.x = lerp(velocity.x, 0, ground_friction)
-		if Input.is_action_just_pressed("jump"):
-			velocity.y = get_jump_velocity()
 	else:
 		if get_move_direction() == 0:
 			velocity.x = lerp(velocity.x, 0, air_resistance)
-		if Input.is_action_just_released("jump") && velocity.y < get_jump_velocity() / 4:
-			velocity.y = get_jump_velocity() / 4
 	
 	velocity = move_and_slide(velocity, Vector2.UP)
-	
-	#animations
-	if get_move_direction() != 0:
-		sprite.flip_h = get_move_direction() < 0
-	
-	if !is_on_floor():
-		if velocity.y < 0:
-			animation_player.play("jump")
-		elif velocity.y > 0:
-			animation_player.play("fall")
-	else:
-		if get_move_direction() != 0:
-			animation_player.play("run")
-		elif Input.is_action_pressed("down"):
-			animation_player.play("duck")
-		else:
-			animation_player.play("idle")
 	
 	#camera
 	var was_grounded = is_grounded
@@ -66,6 +42,14 @@ func _physics_process(delta: float) -> void:
 	
 	if was_grounded == null || is_grounded != was_grounded:
 		emit_signal("grounded_update", is_grounded)
+
+func handle_move_input(delta: float) -> void:
+	if get_move_direction() != 0:
+		velocity.x += get_move_direction() * acceleration * delta
+		velocity.x = clamp(velocity.x, -max_speed, max_speed)
+	
+	if get_move_direction() != 0:
+		sprite.flip_h = get_move_direction() < 0
 
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0

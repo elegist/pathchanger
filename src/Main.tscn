@@ -93,15 +93,6 @@ collision_mask = 0
 format = 1
 tile_data = PoolIntArray( 524288, 0, 1, 524289, 0, 2, 524290, 0, 2, 524291, 0, 2, 524292, 0, 2, 524293, 0, 2, 524294, 0, 2, 524295, 0, 2, 524296, 0, 2, 524297, 0, 2, 524298, 0, 2, 524299, 0, 3 )
 
-[node name="Player" parent="." instance=ExtResource( 2 )]
-position = Vector2( 24, 160 )
-
-[node name="LimitTopLeft" parent="Player/Camera2D/Limits" index="0"]
-position = Vector2( -16, -16 )
-
-[node name="LimitBottomRight" parent="Player/Camera2D/Limits" index="1"]
-position = Vector2( 672, 192 )
-
 [node name="Spikes" type="Node2D" parent="."]
 
 [node name="Spike01" parent="Spikes" instance=ExtResource( 3 )]
@@ -136,5 +127,14 @@ position = Vector2( 568, 160 )
 
 [node name="Spike11" parent="Spikes" instance=ExtResource( 3 )]
 position = Vector2( 584, 160 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 24, 160 )
+
+[node name="LimitTopLeft" parent="Player/Camera2D/Limits" index="0"]
+position = Vector2( -16, -16 )
+
+[node name="LimitBottomRight" parent="Player/Camera2D/Limits" index="1"]
+position = Vector2( 672, 192 )
 
 [editable path="Player"]

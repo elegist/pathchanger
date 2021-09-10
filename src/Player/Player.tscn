@@ -165,15 +165,15 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
-[node name="DropThroughDetector" type="Area2D" parent="."]
+[node name="GroundTypeDetector" type="Area2D" parent="."]
 position = Vector2( 0, 2 )
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DropThroughDetector"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundTypeDetector"]
 position = Vector2( 0, -2 )
 shape = SubResource( 8 )
 
 [connection signal="grounded_update" from="." to="Camera2D" method="_on_Player_grounded_update"]
-[connection signal="body_entered" from="DropThroughDetector" to="." method="_on_DropThroughDetector_body_entered"]
-[connection signal="body_exited" from="DropThroughDetector" to="." method="_on_DropThroughDetector_body_exited"]
+[connection signal="body_entered" from="GroundTypeDetector" to="." method="_on_GroundTypeDetector_body_entered"]
+[connection signal="body_exited" from="GroundTypeDetector" to="." method="_on_GroundTypeDetector_body_exited"]

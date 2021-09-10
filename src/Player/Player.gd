@@ -83,14 +83,12 @@ func get_jump_velocity() -> float:
 func get_move_direction() -> float:
 	return round(Input.get_action_strength("right") - Input.get_action_strength("left"))
 
-
-
-func _on_DropThroughDetector_body_entered(body: Node) -> void:
+func _on_GroundTypeDetector_body_entered(body: Node) -> void:
 	if body.is_in_group("drop_through"):
 		can_drop = true
 
 
-func _on_DropThroughDetector_body_exited(body: Node) -> void:
+func _on_GroundTypeDetector_body_exited(body: Node) -> void:
 	if body.is_in_group("drop_through"):
 		can_drop = false
 		set_collision_mask_bit(1, true)

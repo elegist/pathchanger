@@ -70,14 +70,13 @@ points = PoolVector2Array( 0, 0, 16, 0, 16, 8, 0, 8 )
 
 [sub_resource type="GDScript" id=6]
 script/source = "extends Area2D
-class_name RoomSetup
 
 onready var top_left = $CameraLimits/TopLeft
 onready var bottom_right = $CameraLimits/BottomRight
 
 func _on_RoomSetup_body_entered(body: Node) -> void:
 	if body.is_in_group(\"player\"):
-		body.update_camera_limits(top_left, bottom_right)
+		body.camera.update_limits(top_left, bottom_right)
 "
 
 [sub_resource type="RectangleShape2D" id=7]
@@ -154,9 +153,9 @@ position = Vector2( 584, 160 )
 position = Vector2( 24, 160 )
 
 [node name="Camera2D" parent="Player" index="4"]
-limit_left = -26
+limit_left = -24
 limit_top = -20
-limit_right = 320
+limit_right = 304
 limit_bottom = 196
 
 [node name="BreakingPlatforms" type="Node2D" parent="."]

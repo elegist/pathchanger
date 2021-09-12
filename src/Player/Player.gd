@@ -26,7 +26,6 @@ onready var animation_player = $AnimationPlayer
 onready var camera = $Camera2D
 onready var coyote_timer = $CoyoteTimer
 onready var buffer_timer = $BufferTimer
-onready var camera_limits_tween = $CameraLimitsTween
 
 func apply_gravity(delta: float) ->void:
 	velocity.y += get_gravity() * delta
@@ -83,17 +82,6 @@ func get_jump_velocity() -> float:
 
 func get_move_direction() -> float:
 	return round(Input.get_action_strength("right") - Input.get_action_strength("left"))
-
-func update_camera_limits(top_left: Position2D, bottom_right: Position2D) -> void:
-	var scroll_duration = 0.9
-	var trans_type = Tween.TRANS_QUINT
-	var ease_type = Tween.EASE_IN_OUT
-	
-	camera_limits_tween.interpolate_property(camera, "limit_left", camera.limit_left, top_left.position.x, scroll_duration, trans_type, ease_type)
-	camera_limits_tween.interpolate_property(camera, "limit_top", camera.limit_top, top_left.position.y, scroll_duration, trans_type, ease_type)
-	camera_limits_tween.interpolate_property(camera, "limit_right", camera.limit_right, bottom_right.position.x, scroll_duration, trans_type, ease_type)
-	camera_limits_tween.interpolate_property(camera, "limit_bottom", camera.limit_bottom, bottom_right.position.y, scroll_duration, trans_type, ease_type)
-	camera_limits_tween.start()
 
 func _on_GroundTypeDetector_body_entered(body: Node) -> void:
 	if body.is_in_group("drop_through"):

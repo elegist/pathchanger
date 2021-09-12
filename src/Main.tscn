@@ -5,6 +5,7 @@
 [ext_resource path="res://src/Hazards/Spike.tscn" type="PackedScene" id=3]
 [ext_resource path="res://assets/sprites/tileset_drop_through_ground.png" type="Texture" id=4]
 [ext_resource path="res://src/Hazards/BreakingPlatform.tscn" type="PackedScene" id=5]
+[ext_resource path="res://src/Levels/RoomSetup.gd" type="Script" id=6]
 
 [sub_resource type="ConvexPolygonShape2D" id=1]
 points = PoolVector2Array( 0, 0, 16, 0, 16, 8, 0, 8 )
@@ -68,21 +69,10 @@ points = PoolVector2Array( 0, 0, 16, 0, 16, 8, 0, 8 )
 } ]
 0/z_index = 0
 
-[sub_resource type="GDScript" id=6]
-script/source = "extends Area2D
-
-onready var top_left = $CameraLimits/TopLeft
-onready var bottom_right = $CameraLimits/BottomRight
-
-func _on_RoomSetup_body_entered(body: Node) -> void:
-	if body.is_in_group(\"player\"):
-		body.camera.update_limits(top_left, bottom_right)
-"
-
-[sub_resource type="RectangleShape2D" id=7]
+[sub_resource type="RectangleShape2D" id=6]
 extents = Vector2( 164, 108 )
 
-[sub_resource type="RectangleShape2D" id=8]
+[sub_resource type="RectangleShape2D" id=7]
 extents = Vector2( 188, 108 )
 
 [node name="Main" type="Node2D"]
@@ -150,7 +140,8 @@ position = Vector2( 568, 160 )
 position = Vector2( 584, 160 )
 
 [node name="Player" parent="." instance=ExtResource( 2 )]
-position = Vector2( 24, 160 )
+position = Vector2( 32, 64 )
+initial_spawn_position = Vector2( 32, 164 )
 
 [node name="Camera2D" parent="Player" index="4"]
 limit_left = -24
@@ -173,13 +164,11 @@ position = Vector2( 560, 126 )
 "room_setup",
 ]]
 collision_mask = 0
-script = SubResource( 6 )
+script = ExtResource( 6 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomSetup"]
 position = Vector2( 140, 88 )
-shape = SubResource( 7 )
-
-[node name="Checkpoint" type="Position2D" parent="RoomSetup"]
+shape = SubResource( 6 )
 
 [node name="CameraLimits" type="Node" parent="RoomSetup"]
 
@@ -195,18 +184,21 @@ __meta__ = {
 "_gizmo_extents_": 20.0
 }
 
+[node name="Checkpoint" type="Node" parent="RoomSetup"]
+
+[node name="Position" type="Position2D" parent="RoomSetup/Checkpoint"]
+position = Vector2( 32, 164 )
+
 [node name="RoomSetup2" type="Area2D" parent="." groups=[
 "room_setup",
 ]]
-position = Vector2( 352, 0 )
+position = Vector2( 332, 0 )
 collision_mask = 0
-script = SubResource( 6 )
+script = ExtResource( 6 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomSetup2"]
-position = Vector2( 140, 88 )
-shape = SubResource( 8 )
-
-[node name="Checkpoint" type="Position2D" parent="RoomSetup2"]
+position = Vector2( 160, 88 )
+shape = SubResource( 7 )
 
 [node name="CameraLimits" type="Node" parent="RoomSetup2"]
 
@@ -221,6 +213,11 @@ position = Vector2( 680, 196 )
 __meta__ = {
 "_gizmo_extents_": 20.0
 }
+
+[node name="Checkpoint" type="Node" parent="RoomSetup2"]
+
+[node name="Position" type="Position2D" parent="RoomSetup2/Checkpoint"]
+position = Vector2( 320, 80 )
 
 [connection signal="body_entered" from="RoomSetup" to="RoomSetup" method="_on_RoomSetup_body_entered"]
 [connection signal="body_entered" from="RoomSetup2" to="RoomSetup2" method="_on_RoomSetup_body_entered"]

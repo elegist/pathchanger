@@ -24,6 +24,10 @@ config/name="Pathchanger"
 run/main_scene="res://src/Main.tscn"
 config/icon="res://icon.png"
 
+[autoload]
+
+Checkpoint="*res://src/Autoloads/Checkpoint.gd"
+
 [display]
 
 window/size/width=320

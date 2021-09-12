@@ -4,6 +4,8 @@ var velocity: Vector2 = Vector2.ZERO
 
 signal grounded_update(is_grounded)
 
+export var initial_spawn_position: Vector2
+
 #bools
 var is_grounded: bool
 var is_jumping: bool = false
@@ -26,6 +28,9 @@ onready var animation_player = $AnimationPlayer
 onready var camera = $Camera2D
 onready var coyote_timer = $CoyoteTimer
 onready var buffer_timer = $BufferTimer
+
+func _ready() -> void:
+	position = Checkpoint.current_checkpoint_position
 
 func apply_gravity(delta: float) ->void:
 	velocity.y += get_gravity() * delta
@@ -69,7 +74,7 @@ func drop_through() -> void:
 		set_collision_mask_bit(1, false)
 
 func die() -> void:
-	print("DED")
+	get_tree().reload_current_scene()
 
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0

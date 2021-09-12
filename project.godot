@@ -9,12 +9,18 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "Area2D",
+"class": "RoomSetup",
+"language": "GDScript",
+"path": "res://src/Levels/RoomSetup.gd"
+}, {
 "base": "Node",
 "class": "StateMachine",
 "language": "GDScript",
 "path": "res://src/Statemachine/StateMachine.gd"
 } ]
 _global_script_class_icons={
+"RoomSetup": "",
 "StateMachine": ""
 }
 
@@ -28,8 +34,8 @@ config/icon="res://icon.png"
 
 window/size/width=320
 window/size/height=180
-window/size/test_width=1280
-window/size/test_height=720
+window/size/test_width=640
+window/size/test_height=360
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 

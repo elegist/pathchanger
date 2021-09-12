@@ -135,7 +135,6 @@ anims/switch = SubResource( 7 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
-limit_smoothed = true
 drag_margin_h_enabled = true
 drag_margin_v_enabled = true
 smoothing_enabled = true
@@ -148,14 +147,6 @@ editor_draw_drag_margin = true
 script = ExtResource( 3 )
 
 [node name="ShiftTween" type="Tween" parent="Camera2D"]
-
-[node name="Limits" type="Node" parent="Camera2D"]
-
-[node name="LimitTopLeft" type="Position2D" parent="Camera2D/Limits"]
-position = Vector2( -160, -90 )
-
-[node name="LimitBottomRight" type="Position2D" parent="Camera2D/Limits"]
-position = Vector2( 160, 90 )
 
 [node name="CoyoteTimer" type="Timer" parent="."]
 wait_time = 0.1
@@ -173,6 +164,8 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GroundTypeDetector"]
 position = Vector2( 0, -2 )
 shape = SubResource( 8 )
+
+[node name="CameraLimitsTween" type="Tween" parent="."]
 
 [connection signal="grounded_update" from="." to="Camera2D" method="_on_Player_grounded_update"]
 [connection signal="body_entered" from="GroundTypeDetector" to="." method="_on_GroundTypeDetector_body_entered"]

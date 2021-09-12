@@ -6,14 +6,6 @@ var facing = 0
 onready var previous_camera_position = get_camera_position()
 
 onready var shift_tween = $ShiftTween
-onready var limit_top_left = $Limits/LimitTopLeft
-onready var limit_bottom_right = $Limits/LimitBottomRight
-
-func _ready() -> void:
-	limit_top = limit_top_left.position.y
-	limit_left = limit_top_left.position.x
-	limit_bottom = limit_bottom_right.position.y
-	limit_right = limit_bottom_right.position.x
 
 func _process(_delta: float) -> void:
 	check_facing()

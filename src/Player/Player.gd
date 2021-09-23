@@ -7,10 +7,11 @@ signal grounded_update(is_grounded)
 export var initial_spawn_position: Vector2
 
 #bools
+var can_move: bool = true
+var can_drop: bool = false
 var is_grounded: bool
 var is_jumping: bool = false
 var is_switching: bool = false
-var can_drop: bool = false
 
 #movement
 export var acceleration: float = 512.0

@@ -28,16 +28,21 @@ func _input(event: InputEvent) -> void:
 		parent.is_switching = true
 
 func state_logic(delta: float) -> void:
-	if state != states.duck:
-		parent.handle_move_input(delta)
-	else:
-		parent.velocity.x = lerp(parent.velocity.x, 0, 0.05)
-	parent.apply_gravity(delta)
-	parent.apply_movement(delta)
+	if !parent.can_move:
+		if !parent.animation_player.current_animation == "switch":
+			parent.animation_player.stop(false)
 	
-	if state == states.switch:
-		yield(parent.animation_player, "animation_finished")
-		parent.is_switching = false
+	if parent.can_move:
+		if state != states.duck:
+			parent.handle_move_input(delta)
+		else:
+			parent.velocity.x = lerp(parent.velocity.x, 0, 0.05)
+		parent.apply_gravity(delta)
+		parent.apply_movement(delta)
+		
+		if state == states.switch:
+			yield(parent.animation_player, "animation_finished")
+			parent.is_switching = false
 
 func get_transition(_delta: float):
 	match state:

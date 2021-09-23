@@ -169,5 +169,6 @@ position = Vector2( 0, -2 )
 shape = SubResource( 8 )
 
 [connection signal="grounded_update" from="." to="Camera2D" method="_on_Player_grounded_update"]
+[connection signal="tween_all_completed" from="Camera2D/LimitTween" to="Camera2D" method="_on_LimitTween_tween_all_completed"]
 [connection signal="body_entered" from="GroundTypeDetector" to="." method="_on_GroundTypeDetector_body_entered"]
 [connection signal="body_exited" from="GroundTypeDetector" to="." method="_on_GroundTypeDetector_body_exited"]

@@ -24,6 +24,9 @@ export var jump_height: float = 40.0
 export var jump_time_to_peak: float = 0.4
 export var jump_time_to_fall: float = 0.3
 
+#gamefeel
+export (PackedScene) var particles_dust
+
 #references
 onready var sprite = $Sprite
 onready var animation_player = $AnimationPlayer

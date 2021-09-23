@@ -116,8 +116,14 @@ func enter_state(new_state, old_state):
 			parent.animation_player.play("idle")
 		states.run:
 			parent.animation_player.play("run")
+			var dust = parent.particles_dust.instance()
+			dust.emitting = true
+			parent.add_child(dust)
 		states.jump:
 			parent.animation_player.play("jump")
+			var dust = parent.particles_dust.instance()
+			dust.emitting = true
+			parent.add_child(dust)
 		states.fall:
 			parent.animation_player.play("fall")
 			if old_state != states.jump:

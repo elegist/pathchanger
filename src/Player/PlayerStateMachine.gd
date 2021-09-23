@@ -131,6 +131,7 @@ func enter_state(new_state, old_state):
 		states.duck:
 			parent.animation_player.play("duck")
 		states.switch:
+			Screenshake.start(0.7, 0.2)
 			parent.animation_player.play("switch")
 			get_tree().call_group("switch_object", "switch")
 

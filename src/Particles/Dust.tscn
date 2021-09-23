@@ -29,7 +29,6 @@ damping_random = 0.5
 color_ramp = SubResource( 2 )
 
 [node name="Dust" type="Particles2D"]
-position = Vector2( 0.5, -0.5 )
 emitting = false
 amount = 24
 lifetime = 1.25

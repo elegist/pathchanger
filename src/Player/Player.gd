@@ -9,6 +9,7 @@ export var initial_spawn_position: Vector2
 #bools
 var is_grounded: bool
 var is_jumping: bool = false
+var is_switching: bool = false
 var can_drop: bool = false
 
 #movement

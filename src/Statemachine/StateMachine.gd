@@ -31,7 +31,7 @@ func set_state(new_state):
 	state = new_state
 	
 	if previous_state != null:
-		enter_state(previous_state, new_state)
+		exit_state(previous_state, new_state)
 	if new_state != null:
 		enter_state(new_state, previous_state)
 

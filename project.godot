@@ -32,9 +32,8 @@ Checkpoint="*res://src/Autoloads/Checkpoint.gd"
 
 window/size/width=320
 window/size/height=180
-window/size/fullscreen=true
-window/size/test_width=1280
-window/size/test_height=720
+window/size/test_width=1920
+window/size/test_height=1080
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 
@@ -128,6 +127,7 @@ map={
 2d_physics/layer_1="ground"
 2d_physics/layer_2="drop_through_ground"
 2d_physics/layer_3="hazard"
+2d_physics/layer_4="switch_objects"
 2d_physics/layer_18="npc"
 2d_physics/layer_19="enemy"
 2d_physics/layer_20="player"

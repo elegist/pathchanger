@@ -22,6 +22,9 @@ func start(p_intensity, p_duration, p_type = Type.Random):
 		type = p_type
 
 func _process(delta: float) -> void:
+	if get_tree().current_scene.name == "MainMenu":
+		return
+	
 	var camera = get_tree().current_scene.get_node("Player").get_node("Camera2D")
 	
 	if duration <= 0:

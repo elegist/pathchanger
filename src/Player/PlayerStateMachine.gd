@@ -28,6 +28,9 @@ func _input(event: InputEvent) -> void:
 		parent.is_switching = true
 
 func state_logic(delta: float) -> void:
+	if Input.is_action_just_pressed("debug_reset"):
+		assert(get_tree().reload_current_scene() == OK)
+	
 	if !parent.can_move:
 		if !parent.animation_player.current_animation == "switch":
 			parent.animation_player.stop(false)

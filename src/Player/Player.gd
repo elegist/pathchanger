@@ -79,7 +79,7 @@ func drop_through() -> void:
 		set_collision_mask_bit(1, false)
 
 func die() -> void:
-	get_tree().reload_current_scene()
+	assert(get_tree().reload_current_scene() == OK)
 
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0

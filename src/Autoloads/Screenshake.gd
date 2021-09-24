@@ -15,11 +15,11 @@ func _ready() -> void:
 	noise.period = 20
 	noise.persistence = 0.8
 
-func start(intensity, duration, type = Type.Random):
-	if intensity > self.intensity && duration > self.duration:
-		self.intensity = intensity
-		self.duration = duration
-		self.type = type
+func start(p_intensity, p_duration, p_type = Type.Random):
+	if p_intensity > intensity && p_duration > duration:
+		intensity = p_intensity
+		duration = p_duration
+		type = p_type
 
 func _process(delta: float) -> void:
 	var camera = get_tree().current_scene.get_node("Player").get_node("Camera2D")

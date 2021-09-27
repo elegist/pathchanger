@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 signal level_changed(next_level_name)
-export(String, "MainMenu", "PrototypeArea") var next_level_name = "PrototypeArea"
+export(String, "MainMenu", "TestArea1") var next_level_name = "TestArea1"
 
 export var scroll_duration = 0.5
 var trans_type = Tween.TRANS_QUINT

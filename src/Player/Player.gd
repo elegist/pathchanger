@@ -3,6 +3,7 @@ extends KinematicBody2D
 var velocity: Vector2 = Vector2.ZERO
 
 signal grounded_update(is_grounded)
+signal died
 
 export var initial_spawn_position: Vector2
 
@@ -81,6 +82,7 @@ func drop_through() -> void:
 
 func die() -> void:
 	is_alive = false
+	emit_signal("died")
 
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0

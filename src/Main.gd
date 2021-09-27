@@ -2,6 +2,7 @@ extends Node
 
 var level_folder_path = "res://src/Scenes/"
 onready var current_level = $MainMenu
+onready var animation_player = $AnimationPlayer
 
 func _ready() -> void:
 	current_level.connect("level_changed", self, "handle_level_changed")

@@ -1,4 +1,7 @@
-extends Control
+extends CanvasLayer
+
+signal level_changed(next_level_name)
+export(String, "MainMenu", "PrototypeArea") var next_level_name = "PrototypeArea"
 
 export var scroll_duration = 0.5
 var trans_type = Tween.TRANS_QUINT
@@ -10,14 +13,15 @@ var menu_origin_size : Vector2 = Vector2.ZERO
 var current_menu
 var menu_stack := []
 
-onready var main_menu = $Main
-onready var options_menu = $Options
-onready var tween = $Tween
+onready var menus = $Menus
+onready var main_menu = $Menus/Main
+onready var options_menu = $Menus/Options
+onready var tween = $Menus/Tween
 
 func _ready() -> void:
-	$Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
+	$Menus/Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
 	menu_origin_position = Vector2(0, 0)
-	menu_origin_size = get_viewport_rect().size
+	menu_origin_size = menus.get_viewport_rect().size
 	current_menu = main_menu
 
 func move_to_next_menu(next_menu_id: String) -> void:
@@ -48,12 +52,12 @@ func get_menu_from_menu_id(menu_id: String) -> Control:
 
 func _on_ButtonOptions_pressed() -> void:
 	move_to_next_menu("options_menu")
-	$Options/CenterContainer/VBoxContainer/Button1.grab_focus()
+	$Menus/Options/CenterContainer/VBoxContainer/Button1.grab_focus()
 
 
 func _on_ButtonBack_pressed() -> void:
 	move_to_previous_menu()
-	$Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
+	$Menus/Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
 
 
 func _on_ButtonQuit_pressed() -> void:
@@ -61,4 +65,4 @@ func _on_ButtonQuit_pressed() -> void:
 
 
 func _on_ButtonStart_pressed() -> void:
-	assert(get_tree().change_scene("res://src/Main.tscn") == OK)
+	emit_signal("level_changed", next_level_name)

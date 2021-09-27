@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Node2D
 
 signal level_changed(next_level_name)
 export(String, "MainMenu", "TestArea1") var next_level_name = "TestArea1"
@@ -13,13 +13,14 @@ var menu_origin_size : Vector2 = Vector2.ZERO
 var current_menu
 var menu_stack := []
 
-onready var menus = $Menus
-onready var main_menu = $Menus/Main
-onready var options_menu = $Menus/Options
-onready var tween = $Menus/Tween
+onready var menus = $MainMenuLayer/Menus
+onready var main_menu = $MainMenuLayer/Menus/Main
+onready var options_menu = $MainMenuLayer/Menus/Options
+onready var tween = $MainMenuLayer/Menus/Tween
+onready var start_button = $MainMenuLayer/Menus/Main/CenterContainer/VBoxContainer/ButtonStart
 
 func _ready() -> void:
-	$Menus/Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
+	$MainMenuLayer/Menus/Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
 	menu_origin_position = Vector2(0, 0)
 	menu_origin_size = menus.get_viewport_rect().size
 	current_menu = main_menu
@@ -52,12 +53,12 @@ func get_menu_from_menu_id(menu_id: String) -> Control:
 
 func _on_ButtonOptions_pressed() -> void:
 	move_to_next_menu("options_menu")
-	$Menus/Options/CenterContainer/VBoxContainer/Button1.grab_focus()
+	$MainMenuLayer/Menus/Options/CenterContainer/VBoxContainer/Button1.grab_focus()
 
 
 func _on_ButtonBack_pressed() -> void:
 	move_to_previous_menu()
-	$Menus/Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
+	$MainMenuLayer/Menus/Main/CenterContainer/VBoxContainer/ButtonStart.grab_focus()
 
 
 func _on_ButtonQuit_pressed() -> void:
@@ -65,4 +66,5 @@ func _on_ButtonQuit_pressed() -> void:
 
 
 func _on_ButtonStart_pressed() -> void:
+	start_button.disabled = true
 	emit_signal("level_changed", next_level_name)

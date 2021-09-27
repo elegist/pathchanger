@@ -1,6 +1,6 @@
 extends Control
 
-export var scroll_duration = 1.0
+export var scroll_duration = 0.5
 var trans_type = Tween.TRANS_QUINT
 var ease_type = Tween.EASE_IN_OUT
 

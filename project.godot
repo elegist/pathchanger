@@ -27,7 +27,6 @@ config/icon="res://icon.png"
 [autoload]
 
 Checkpoint="*res://src/Autoloads/Checkpoint.gd"
-Screenshake="*res://src/Autoloads/Screenshake.gd"
 
 [display]
 

@@ -7,11 +7,12 @@ signal grounded_update(is_grounded)
 export var initial_spawn_position: Vector2
 
 #bools
-var can_move: bool = true
-var can_drop: bool = false
+var is_alive: bool = true
 var is_grounded: bool
 var is_jumping: bool = false
 var is_switching: bool = false
+var can_move: bool = true
+var can_drop: bool = false
 
 #movement
 export var acceleration: float = 512.0
@@ -79,7 +80,7 @@ func drop_through() -> void:
 		set_collision_mask_bit(1, false)
 
 func die() -> void:
-	assert(get_tree().reload_current_scene() == OK)
+	is_alive = false
 
 func get_gravity() -> float:
 	var jump_gravity: float = ((-2.0 * jump_height) / (pow(jump_time_to_peak, 2))) * -1.0

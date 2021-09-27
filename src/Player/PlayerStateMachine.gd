@@ -7,6 +7,7 @@ func _ready() -> void:
 	add_state("fall")
 	add_state("duck")
 	add_state("switch")
+	add_state("dead")
 	call_deferred("set_state", states.idle)
 
 func _input(event: InputEvent) -> void:
@@ -50,6 +51,8 @@ func state_logic(delta: float) -> void:
 func get_transition(_delta: float):
 	match state:
 		states.idle:
+			if !parent.is_alive:
+				return states.dead
 			if parent.is_switching:
 				return states.switch
 			else:
@@ -63,6 +66,8 @@ func get_transition(_delta: float):
 				elif Input.is_action_pressed("down"):
 					return states.duck
 		states.run:
+			if !parent.is_alive:
+				return states.dead
 			if parent.is_switching:
 				return states.switch
 			else:
@@ -76,6 +81,8 @@ func get_transition(_delta: float):
 				elif Input.is_action_pressed("down"):
 					return states.duck
 		states.jump:
+			if !parent.is_alive:
+				return states.dead
 			if parent.is_switching:
 				return states.switch
 			else:
@@ -84,6 +91,8 @@ func get_transition(_delta: float):
 				elif parent.velocity.y >= 0:
 					return states.fall
 		states.fall:
+			if !parent.is_alive:
+				return states.dead
 			if parent.is_switching:
 				return states.switch
 			else:
@@ -92,6 +101,8 @@ func get_transition(_delta: float):
 				elif parent.velocity.y < 0:
 					return states.jump
 		states.duck:
+			if !parent.is_alive:
+				return states.dead
 			if Input.is_action_just_released("down"):
 				if !parent.is_on_floor():
 					return states.fall
@@ -100,6 +111,8 @@ func get_transition(_delta: float):
 				elif abs(parent.velocity.x) >= 8:
 					return states.run
 		states.switch:
+			if !parent.is_alive:
+				return states.dead
 			if !parent.is_switching:
 				if !parent.is_on_floor():
 					if parent.velocity.y < 0:
@@ -134,9 +147,10 @@ func enter_state(new_state, old_state):
 		states.duck:
 			parent.animation_player.play("duck")
 		states.switch:
-			Screenshake.start(0.7, 0.2)
 			parent.animation_player.play("switch")
 			get_tree().call_group("switch_object", "switch")
+		states.dead:
+			parent.can_move = false
 
 func exit_state(_old_state, _new_state):
 	pass

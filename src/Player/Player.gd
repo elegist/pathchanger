@@ -36,9 +36,6 @@ onready var camera = $Camera2D
 onready var coyote_timer = $CoyoteTimer
 onready var buffer_timer = $BufferTimer
 
-func _ready() -> void:
-	position = Checkpoint.current_checkpoint_position
-
 func apply_gravity(delta: float) ->void:
 	velocity.y += get_gravity() * delta
 	if is_jumping && velocity.y >= 0:

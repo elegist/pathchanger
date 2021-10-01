@@ -23,11 +23,11 @@ func check_facing() -> void:
 		var target_offset = get_viewport_rect().size.x * look_ahead_factor * facing
 		position.x = lerp(position.x, target_offset, 0.5)
 
-func update_limits(top_left: Position2D, bottom_right: Position2D) -> void:
-	limit_tween.interpolate_property(self, "limit_left", limit_left, top_left.position.x, scroll_duration, trans_type, ease_type)
-	limit_tween.interpolate_property(self, "limit_top", limit_top, top_left.position.y, scroll_duration, trans_type, ease_type)
-	limit_tween.interpolate_property(self, "limit_right", limit_right, bottom_right.position.x, scroll_duration, trans_type, ease_type)
-	limit_tween.interpolate_property(self, "limit_bottom", limit_bottom, bottom_right.position.y, scroll_duration, trans_type, ease_type)
+func update_limits(rect: Rect2) -> void:
+	limit_tween.interpolate_property(self, "limit_left", limit_left, rect.position.x, scroll_duration, trans_type, ease_type)
+	limit_tween.interpolate_property(self, "limit_top", limit_top, rect.position.y, scroll_duration, trans_type, ease_type)
+	limit_tween.interpolate_property(self, "limit_right", limit_right, rect.end.x, scroll_duration, trans_type, ease_type)
+	limit_tween.interpolate_property(self, "limit_bottom", limit_bottom, rect.end.y, scroll_duration, trans_type, ease_type)
 	limit_tween.start()
 	owner.can_move = false
 

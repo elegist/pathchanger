@@ -1,13 +1,20 @@
-extends Control
+extends CanvasLayer
 
-onready var animation_player = $AnimationPlayer
-onready var button_start = $MainMenu/HBoxContainer/Buttons/ButtonStart
-onready var button_options = $MainMenu/HBoxContainer/Buttons/ButtonOptions
-onready var button_quit = $MainMenu/HBoxContainer/Buttons/ButtonQuit
+onready var button_start = $MainMenu/CenterContainer/VBoxContainer/ButtonStart
+onready var button_options = $MainMenu/CenterContainer/VBoxContainer/ButtonOptions
+onready var button_quit = $MainMenu/CenterContainer/VBoxContainer/ButtonQuit
 
-func _ready() -> void:
-    button_start.grab_focus()
-    animation_player.play("fade_in")
+func _ready():
+	button_start.grab_focus()
 
-func _on_ButtonQuit_pressed() -> void:
-    get_tree().quit()
+
+func _on_ButtonStart_pressed():
+	pass # Replace with function body.
+
+
+func _on_ButtonOptions_pressed():
+	pass # Replace with function body.
+
+
+func _on_ButtonQuit_pressed():
+	get_tree().quit()

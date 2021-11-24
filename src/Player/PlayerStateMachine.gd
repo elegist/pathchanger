@@ -37,6 +37,8 @@ func state_logic(delta: float) -> void:
 			parent.animation_player.stop(false)
 	
 	if parent.can_move:
+		parent.animation_player.play(parent.animation_player.current_animation)
+		
 		if state != states.duck:
 			parent.handle_move_input(delta)
 		else:

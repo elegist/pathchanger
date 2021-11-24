@@ -1,5 +1,8 @@
 extends Node2D
 
+signal scene_changed(destination_scene_name)
+export(String) var destination_scene_name = "level"
+
 onready var player = $Player
 onready var rooms = $Rooms
 

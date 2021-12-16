@@ -21,6 +21,11 @@ export var max_speed: float = 96.0
 export var ground_friction: float = 0.5
 export var air_resistance: float = 0.2
 
+#slope
+var snap_direction = Vector2.DOWN
+var snap_length = 8
+var snap_vector = snap_direction * snap_length
+
 #jump
 export var jump_height: float = 40.0
 export var jump_time_to_peak: float = 0.4
@@ -35,6 +40,7 @@ onready var animation_player = $AnimationPlayer
 onready var camera = $Camera2D
 onready var coyote_timer = $CoyoteTimer
 onready var buffer_timer = $BufferTimer
+onready var platform_detector = $PlatformDetector
 
 func apply_gravity(delta: float) ->void:
 	velocity.y += get_gravity() * delta
@@ -49,7 +55,11 @@ func apply_movement(_delta: float) -> void:
 		if get_move_direction() == 0:
 			velocity.x = lerp(velocity.x, 0, air_resistance)
 	
-	velocity = move_and_slide(velocity, Vector2.UP)
+	velocity.y = move_and_slide_with_snap(velocity, snap_vector, Vector2.UP, true).y
+	
+	if is_on_floor() && snap_vector == Vector2.ZERO:
+		snap_vector = snap_direction * snap_length
+	
 	if is_on_floor() && !buffer_timer.is_stopped():
 		buffer_timer.stop()
 		jump()
@@ -70,8 +80,10 @@ func handle_move_input(delta: float) -> void:
 		sprite.flip_h = get_move_direction() < 0
 
 func jump() -> void:
-	velocity.y = get_jump_velocity()
-	is_jumping = true
+	if is_on_floor():
+		snap_vector = Vector2.ZERO
+		velocity.y = get_jump_velocity()
+		is_jumping = true
 
 func drop_through() -> void:
 	if can_drop:

@@ -6,6 +6,7 @@ func _ready() -> void:
 	add_state("jump")
 	add_state("fall")
 	add_state("duck")
+	add_state("slide")
 	add_state("switch")
 	add_state("dead")
 	call_deferred("set_state", states.idle)
@@ -39,12 +40,15 @@ func state_logic(delta: float) -> void:
 	if parent.can_move:
 		parent.animation_player.play(parent.animation_player.current_animation)
 		
-		if state != states.duck:
+		if ![states.duck, states.slide].has(state):
 			parent.handle_move_input(delta)
 		else:
 			parent.velocity.x = lerp(parent.velocity.x, 0, 0.05)
 		parent.apply_gravity(delta)
 		parent.apply_movement(delta)
+		
+		if state == states.slide:
+			parent.slide(parent.get_floor_normal().x, parent.get_floor_angle(), delta)
 		
 		if state == states.switch:
 			yield(parent.animation_player, "animation_finished")
@@ -105,6 +109,8 @@ func get_transition(_delta: float):
 		states.duck:
 			if !parent.is_alive:
 				return states.dead
+			if parent.get_floor_angle() != 0:
+				return states.slide
 			if Input.is_action_just_released("down"):
 				if !parent.is_on_floor():
 					return states.fall
@@ -112,6 +118,27 @@ func get_transition(_delta: float):
 					return states.idle
 				elif abs(parent.velocity.x) >= 8:
 					return states.run
+		states.slide:
+			if !parent.is_alive:
+				return states.dead
+			if parent.get_floor_angle() == 0:
+				if Input.is_action_pressed("down"):
+					return states.duck
+				else:
+					if !parent.is_on_floor():
+						return states.fall
+					elif abs(parent.velocity.x) < 8:
+						return states.idle
+					elif abs(parent.velocity.x) >= 8:
+						return states.run
+			else:
+				if Input.is_action_just_released("down"):
+					if !parent.is_on_floor():
+						return states.fall
+					elif abs(parent.velocity.x) < 8:
+						return states.idle
+					elif abs(parent.velocity.x) >= 8:
+						return states.run
 		states.switch:
 			if !parent.is_alive:
 				return states.dead
@@ -148,6 +175,8 @@ func enter_state(new_state, old_state):
 				parent.coyote_timer.start()
 		states.duck:
 			parent.animation_player.play("duck")
+		states.slide:
+			pass
 		states.switch:
 			parent.animation_player.play("switch")
 			get_tree().call_group("switch_object", "switch")

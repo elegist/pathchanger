@@ -89,6 +89,16 @@ func drop_through() -> void:
 	if can_drop:
 		set_collision_mask_bit(1, false)
 
+func slide(floor_normal_x: float, floor_angle: float, delta: float) -> void:
+	var slide_direction = sign(floor_normal_x)
+	var slide_speed = floor_angle + 16
+	
+	velocity.x += slide_direction * acceleration * slide_speed * delta
+	
+	print(velocity.x)
+	
+	pass
+
 func die() -> void:
 	is_alive = false
 	emit_signal("died")

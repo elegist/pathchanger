@@ -1,20 +1,17 @@
-extends TileMap
+extends TileMapLayer
 
-export var is_active: bool
+@export var is_active: bool = false
+
 
 func _ready() -> void:
-	if is_active:
-		set_collision_layer_bit(3, true)
-		modulate.a = 1.0
-	else:
-		set_collision_layer_bit(3, false)
-		modulate.a = 0.25
+	_apply_state()
 
-func switch():
-	is_active = !is_active
-	if is_active:
-		set_collision_layer_bit(3, true)
-		modulate.a = 1.0
-	else:
-		set_collision_layer_bit(3, false)
-		modulate.a = 0.25
+
+func switch() -> void:
+	is_active = not is_active
+	_apply_state()
+
+
+func _apply_state() -> void:
+	collision_enabled = is_active
+	modulate.a = 1.0 if is_active else 0.25

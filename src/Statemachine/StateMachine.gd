@@ -1,11 +1,13 @@
-extends Node
 class_name StateMachine
+extends Node
 
-var state = null setget set_state
+
+var state = null
 var previous_state = null
 var states = {}
 
-onready var parent = get_parent()
+@onready var parent = get_parent()
+
 
 func _physics_process(delta: float) -> void:
 	if state != null:
@@ -14,26 +16,32 @@ func _physics_process(delta: float) -> void:
 		if transition != null:
 			set_state(transition)
 
+
 func state_logic(_delta: float) -> void:
 	pass
+
 
 func get_transition(_delta: float):
 	return null
 
-func enter_state(_new_state, _old_state):
+
+func enter_state(_new_state, _old_state) -> void:
 	pass
 
-func exit_state(_old_state, _new_state):
+
+func exit_state(_old_state, _new_state) -> void:
 	pass
 
-func set_state(new_state):
+
+func set_state(new_state) -> void:
 	previous_state = state
 	state = new_state
-	
+
 	if previous_state != null:
 		exit_state(previous_state, new_state)
 	if new_state != null:
 		enter_state(new_state, previous_state)
 
-func add_state(state_name):
+
+func add_state(state_name: String) -> void:
 	states[state_name] = states.size()

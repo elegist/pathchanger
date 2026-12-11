@@ -1,43 +1,40 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource path="res://src/Particles/Dust.gd" type="Script" id=1]
+[ext_resource type="Script" path="res://src/Particles/Dust.gd" id="1_script"]
 
-[sub_resource type="Gradient" id=1]
-colors = PoolColorArray( 0.65098, 0.65098, 0.65098, 1, 1, 1, 1, 0 )
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.65098, 0.65098, 0.65098, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture" id=2]
-gradient = SubResource( 1 )
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dust"]
+gradient = SubResource("Gradient_dust")
 
-[sub_resource type="ParticlesMaterial" id=3]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dust"]
+particle_flag_disable_z = true
 lifetime_randomness = 0.5
 emission_shape = 1
 emission_sphere_radius = 2.0
-flag_disable_z = true
-gravity = Vector3( -10, -10, 0 )
-initial_velocity = 2.5
-initial_velocity_random = 0.5
-orbit_velocity = 0.0
-orbit_velocity_random = 0.0
-linear_accel = 8.0
-linear_accel_random = 0.5
-radial_accel = 3.0
-radial_accel_random = 0.5
-tangential_accel = -2.5
-tangential_accel_random = 0.5
-damping = 2.0
-damping_random = 0.5
-color_ramp = SubResource( 2 )
+gravity = Vector3(-10, -10, 0)
+initial_velocity_min = 1.25
+initial_velocity_max = 2.5
+linear_accel_min = 4.0
+linear_accel_max = 8.0
+radial_accel_min = 1.5
+radial_accel_max = 3.0
+tangential_accel_min = -2.5
+tangential_accel_max = -1.25
+damping_min = 1.0
+damping_max = 2.0
+color_ramp = SubResource("GradientTexture1D_dust")
 
-[node name="Dust" type="Particles2D"]
+[node name="Dust" type="GPUParticles2D"]
 emitting = false
 amount = 24
+process_material = SubResource("ParticleProcessMaterial_dust")
 lifetime = 1.25
 one_shot = true
 speed_scale = 1.5
 explosiveness = 0.9
 randomness = 0.5
 local_coords = false
-process_material = SubResource( 3 )
-script = ExtResource( 1 )
-
-[connection signal="emitted" from="." to="." method="_on_Dust_emitted"]
+script = ExtResource("1_script")

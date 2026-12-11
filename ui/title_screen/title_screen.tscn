@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dlgi0jx5owbha" path="res://ui/title_screen/title_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://btcqashmxf6mu" path="res://ui/title_screen/background_menu.png" id="2_bg"]
+[ext_resource type="Theme" path="res://ui/theme/default.tres" id="3_theme"]
+
+[node name="TitleScreen" type="CanvasLayer"]
+script = ExtResource("1_script")
+destination_scene_name = "TestArea1"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("2_bg")
+metadata/_edit_lock_ = true
+
+[node name="MainMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2125
+anchor_top = 0.1
+anchor_right = 0.7875
+anchor_bottom = 0.9
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.231373, 0.231373, 1)
+text = "Path Changer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonStart" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ButtonQuit")
+focus_neighbor_bottom = NodePath("../ButtonOptions")
+text = "Start"
+
+[node name="ButtonOptions" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ButtonStart")
+focus_neighbor_bottom = NodePath("../ButtonQuit")
+text = "Options"
+
+[node name="ButtonQuit" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ButtonOptions")
+focus_neighbor_bottom = NodePath("../ButtonStart")
+text = "Quit"
+
+[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/ButtonStart" to="." method="_on_ButtonStart_pressed"]
+[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/ButtonOptions" to="." method="_on_ButtonOptions_pressed"]
+[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/ButtonQuit" to="." method="_on_ButtonQuit_pressed"]

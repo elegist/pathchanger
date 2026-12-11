@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcq30vwfpa5iy"]
+
+[ext_resource type="TileSet" uid="uid://bbwcxfw8fn1w5" path="res://levels/shared/testlevel_tileset.tres" id="1_tiles"]
+
+[node name="TileMap" type="TileMapLayer" unique_id=1330449071]
+tile_set = ExtResource("1_tiles")

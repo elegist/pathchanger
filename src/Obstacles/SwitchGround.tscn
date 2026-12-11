@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3]
-
-[ext_resource type="Script" path="res://src/Obstacles/SwitchGround.gd" id="1_script"]
-[ext_resource type="TileSet" path="res://src/Obstacles/switchground_tileset.tres" id="2_tiles"]
-
-[node name="SwitchGround" type="TileMapLayer" groups=["switch_object"]]
-tile_set = ExtResource("2_tiles")
-script = ExtResource("1_script")

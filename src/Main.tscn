@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://bj2njlcydf7wu"]
-
-[ext_resource type="Script" uid="uid://bo4oe6lgt06ix" path="res://src/Main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://src/Scenes/TitleScreen.tscn" id="2_title"]
-
-[node name="Main" type="Node" unique_id=1771047434]
-script = ExtResource("1_main")
-
-[node name="TitleScreen" parent="." unique_id=656077528 instance=ExtResource("2_title")]
